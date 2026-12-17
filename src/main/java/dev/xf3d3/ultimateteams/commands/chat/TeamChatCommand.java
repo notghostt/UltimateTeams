@@ -77,9 +77,10 @@ public class TeamChatCommand extends BaseCommand {
                 team -> {
                     String chatSpyPrefix = plugin.getSettings().getChat().getChatSpy().getPrefix();
 
-                    final String msg = plugin.replacePlaceholders(player, plugin.getSettings().getTeam().getChat().getPrefix() + " " + String.join(" ", args)
+                    final String prefix = plugin.getSettings().getTeam().getChat().getPrefix()
                             .replace("%TEAM%", team.getName())
-                            .replace("%PLAYER%", player.getName()));
+                            .replace("%PLAYER%", player.getName());
+                    final String msg = plugin.replacePlaceholders(player, prefix + " " + String.join(" ", args));
 
                     // Send message to team members
                     team.sendTeamMessage(MineDown.parse(msg));
